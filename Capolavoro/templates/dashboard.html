@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>CTF - Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d0d0d;
+            color: #e0e0e0;
+            font-family: monospace;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #1D9E75;
+            padding-bottom: 16px;
+        }
+
+        .logo { font-size: 20px; }
+        .logo span { color: #1D9E75; }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        nav a:hover { color: #1D9E75; }
+
+        .stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stat {
+            border: 1px solid #222;
+            padding: 16px 24px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1D9E75;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            border: 1px solid #222;
+            padding: 20px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover { border-color: #1D9E75; }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .card-name { font-size: 15px; }
+        .card-pts { font-size: 12px; color: #666; }
+        .card-cat { font-size: 12px; color: #555; margin-bottom: 8px; }
+
+        .diff { color: #1D9E75; font-size: 12px; }
+
+        .accent-web { border-top: 2px solid #378ADD; }
+        .accent-crypto { border-top: 2px solid #EF9F27; }
+        .accent-steg { border-top: 2px solid #D4537E; }
+        .accent-rev { border-top: 2px solid #E24B4A; }
+        .card.solved {
+    border-color: #1D9E75;
+}
+
+.card.solved::after {
+    content: "✓ completata";
+    display: block;
+    font-size: 11px;
+    color: #1D9E75;
+    margin-top: 8px;
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">hack<span>{flag}</span></div>
+        <div style="display:flex; gap:24px; align-items:center;">
+    <a href="/scoreboard">classifica</a>
+    <span style="color:#1D9E75; font-size:13px;">{{ user }}</span>
+    <a href="/logout">logout</a>
+</div>
+    </nav>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-num">{{ challenges|length }}</div>
+            <div class="stat-label">sfide totali</div>
+        </div>
+        <div class="stat">
+    <div class="stat-num" style="color:#1D9E75;">{{ solved|length }}</div>
+    <div class="stat-label">risolte</div>
+</div>
+<div class="stat">
+    <div class="stat-num" style="color:#1D9E75;">{{ points }}</div>
+    <div class="stat-label">punti</div>
+</div>
+    </div>
+
+    <div class="section-title">sfide</div>
+    <div class="grid">
+        {% for c in challenges %}
+<a href="/challenge/{{ c.id }}" class="card accent-{{ c.category.split()[0] }} {% if c.id in solved %}solved{% endif %}">            <div class="card-top">
+                <div class="card-name">{{ c.name }}</div>
+                <div class="card-pts">{{ c.points }} pt</div>
+            </div>
+            <div class="card-cat">{{ c.category }}</div>
+            <div class="diff">{{ '★' * c.difficulty }}{{ '☆' * (3 - c.difficulty) }}</div>
+        </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

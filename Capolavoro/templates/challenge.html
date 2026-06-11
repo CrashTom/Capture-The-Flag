@@ -1,0 +1,141 @@
+html<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>CTF - Sfida</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d0d0d;
+            color: #e0e0e0;
+            font-family: monospace;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #1D9E75;
+            padding-bottom: 16px;
+        }
+
+        .logo { font-size: 20px; }
+        .logo span { color: #1D9E75; }
+
+        nav a { color: #666; text-decoration: none; font-size: 13px; }
+        nav a:hover { color: #1D9E75; }
+
+        .back { color: #666; text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 24px; }
+        .back:hover { color: #1D9E75; }
+
+        .challenge-box {
+            border: 1px solid #222;
+            padding: 30px;
+            max-width: 700px;
+        }
+
+        .ch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        .ch-name { font-size: 22px; margin-bottom: 6px; }
+        .ch-cat { font-size: 12px; color: #666; }
+        .ch-pts { font-size: 24px; color: #1D9E75; }
+
+        .ch-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .flag-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #1D9E75;
+        }
+
+        button {
+            background: #1D9E75;
+            color: #0d0d0d;
+            border: none;
+            padding: 10px 20px;
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #0F6E56; color: #9FE1CB; }
+
+        .message {
+            margin-top: 16px;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        .correct { border: 1px solid #1D9E75; color: #1D9E75; }
+        .wrong { border: 1px solid #E24B4A; color: #E24B4A; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">hack<span>{flag}</span></div>
+        <div style="display:flex; gap:24px; align-items:center;">
+            <span style="color:#1D9E75; font-size:13px;">{{ user }}</span>
+            <a href="/logout">logout</a>
+        </div>
+    </nav>
+
+    <a href="/" class="back">← torna alle sfide</a>
+
+    <div class="challenge-box">
+        <div class="ch-header">
+            <div>
+                <div class="ch-name">{{ challenge.name }}</div>
+                <div class="ch-cat">{{ challenge.category }} · {{ '★' * challenge.difficulty }}{{ '☆' * (3 - challenge.difficulty) }}</div>
+            </div>
+            <div class="ch-pts">{{ challenge.points }} pt</div>
+        </div>
+
+        <div class="ch-desc">{{ challenge.description }}</div>
+
+        {% if already_solved %}
+<div class="message correct">✓ hai già completato questa sfida!</div>
+{% else %}
+<form method="POST" class="flag-form">
+    <input type="text" name="flag" placeholder="flag{...}" required />
+    <button type="submit">submit</button>
+</form>
+{% endif %}
+
+
+        {% if message %}
+        <div class="message {{ message_type }}">{{ message }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
